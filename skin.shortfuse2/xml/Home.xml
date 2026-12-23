@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">9000</defaultcontrol>
+  <backgroundcolor>FF10141B</backgroundcolor>
+  <controls>
+    <control type="label" id="1">
+      <posx>88</posx>
+      <posy>44</posy>
+      <width>300</width>
+      <height>66</height>
+      <label>SHORTFUSE2</label>
+      <font>font20</font>
+      <textcolor>FFB7D77C</textcolor>
+      <aligny>center</aligny>
+    </control>
+    <control type="list" id="9000">
+      <posx>410</posx>
+      <posy>44</posy>
+      <width>1180</width>
+      <height>66</height>
+      <orientation>horizontal</orientation>
+      <scrolltime>0</scrolltime>
+      <onup>SetFocus(9000)</onup>
+      <ondown condition="Library.HasContent(movies)">SetFocus(9200)</ondown>
+      <ondown condition="!Library.HasContent(movies) + Library.HasContent(tvshows)">SetFocus(9210)</ondown>
+      <ondown condition="!Library.HasContent(movies) + !Library.HasContent(tvshows) + Library.HasContent(artists)">SetFocus(9220)</ondown>
+      <ondown condition="!Library.HasContent(movies) + !Library.HasContent(tvshows) + !Library.HasContent(artists)">SetFocus(7)</ondown>
+      <itemlayout width="168" height="66">
+        <control type="label">
+          <posx>0</posx>
+          <posy>0</posy>
+          <width>164</width>
+          <height>66</height>
+          <label>$INFO[ListItem.Label]</label>
+          <font>font12</font>
+          <textcolor>FFB0B8C2</textcolor>
+          <align>center</align>
+          <aligny>center</aligny>
+        </control>
+      </itemlayout>
+      <focusedlayout width="168" height="66">
+        <control type="label">
+          <posx>0</posx>
+          <posy>0</posy>
+          <width>164</width>
+          <height>66</height>
+          <label>$INFO[ListItem.Label]</label>
+          <font>font12</font>
+          <textcolor>FFB7D77C</textcolor>
+          <align>center</align>
+          <aligny>center</aligny>
+        </control>
+      </focusedlayout>
+      <content>
+        <item>
+          <label>HOME</label>
+          <onclick>ActivateWindow(Home)</onclick>
+        </item>
+        <item>
+          <label>MOVIES</label>
+          <onclick>ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
+        </item>
+        <item>
+          <label>TV</label>
+          <onclick>ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick>
+        </item>
+        <item>
+          <label>MUSIC</label>
+          <onclick>ActivateWindow(Music,musicdb://artists/,return)</onclick>
+        </item>
+        <item>
+          <label>FILES</label>
+          <onclick>ActivateWindow(Videos,files,return)</onclick>
+        </item>
+        <item>
+          <label>ADD-ONS</label>
+          <onclick>ActivateWindow(AddonBrowser)</onclick>
+        </item>
+        <item>
+          <label>SETTINGS</label>
+          <onclick>ActivateWindow(Settings)</onclick>
+        </item>
+      </content>
+    </control>
+    <control type="label" id="2">
+      <posx>1620</posx>
+      <posy>44</posy>
+      <width>220</width>
+      <height>66</height>
+      <label>$INFO[System.Time]</label>
+      <font>font12</font>
+      <textcolor>FF7F8B99</textcolor>
+      <align>right</align>
+      <aligny>center</aligny>
+    </control>
+
+    <control type="label" id="3">
+      <posx>108</posx>
+      <posy>154</posy>
+      <width>900</width>
+      <height>42</height>
+      <label>RECENT MOVIES</label>
+      <font>font13</font>
+      <textcolor>FFE2E6EB</textcolor>
+      <visible>Library.HasContent(movies)</visible>
+    </control>
+    <control type="list" id="9200">
+      <posx>108</posx>
+      <posy>198</posy>
+      <width>1710</width>
+      <height>236</height>
+      <orientation>horizontal</orientation>
+      <scrolltime>0</scrolltime>
+      <onup>SetFocus(9000)</onup>
+      <ondown condition="Library.HasContent(tvshows)">SetFocus(9210)</ondown>
+      <ondown condition="!Library.HasContent(tvshows) + Library.HasContent(artists)">SetFocus(9220)</ondown>
+      <itemlayout width="184" height="232">
+        <control type="image">
+          <posx>8</posx>
+          <posy>0</posy>
+          <width>150</width>
+          <height>180</height>
+          <texture>$INFO[ListItem.Art(poster)]</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+        <control type="label">
+          <posx>8</posx>
+          <posy>184</posy>
+          <width>166</width>
+          <height>42</height>
+          <label>$INFO[ListItem.Title]</label>
+          <font>font12</font>
+          <textcolor>FFAEB7C1</textcolor>
+          <align>left</align>
+          <aligny>center</aligny>
+          <textwidth>166</textwidth>
+        </control>
+      </itemlayout>
+      <focusedlayout width="184" height="232">
+        <control type="image">
+          <posx>8</posx>
+          <posy>0</posy>
+          <width>150</width>
+          <height>180</height>
+          <texture>$INFO[ListItem.Art(poster)]</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+        <control type="label">
+          <posx>8</posx>
+          <posy>184</posy>
+          <width>166</width>
+          <height>42</height>
+          <label>$INFO[ListItem.Title]</label>
+          <font>font12</font>
+          <textcolor>FFB7D77C</textcolor>
+          <align>left</align>
+          <aligny>center</aligny>
+          <textwidth>166</textwidth>
+        </control>
+      </focusedlayout>
+      <content sortby="dateadded" sortorder="descending" limit="8" target="videos">videodb://movies/titles/</content>
+      <visible>Library.HasContent(movies)</visible>
+    </control>
+
+    <control type="label" id="4">
+      <posx>108</posx>
+      <posy>444</posy>
+      <width>900</width>
+      <height>42</height>
+      <label>TV SHOWS</label>
+      <font>font13</font>
+      <textcolor>FFE2E6EB</textcolor>
+      <visible>Library.HasContent(tvshows)</visible>
+    </control>
+    <control type="list" id="9210">
+      <posx>108</posx>
+      <posy>488</posy>
+      <width>1710</width>
+      <height>236</height>
+      <orientation>horizontal</orientation>
+      <scrolltime>0</scrolltime>
+      <onup condition="Library.HasContent(movies)">SetFocus(9200)</onup>
+      <onup condition="!Library.HasContent(movies)">SetFocus(9000)</onup>
+      <ondown condition="Library.HasContent(artists)">SetFocus(9220)</ondown>
+      <itemlayout width="184" height="232">
+        <control type="image">
+          <posx>8</posx>
+          <posy>0</posy>
+          <width>150</width>
+          <height>180</height>
+          <texture>$INFO[ListItem.Art(poster)]</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+        <control type="label">
+          <posx>8</posx>
+          <posy>184</posy>
+          <width>166</width>
+          <height>42</height>
+          <label>$INFO[ListItem.Title]</label>
+          <font>font12</font>
+          <textcolor>FFAEB7C1</textcolor>
+          <align>left</align>
+          <aligny>center</aligny>
+          <textwidth>166</textwidth>
+        </control>
+      </itemlayout>
+      <focusedlayout width="184" height="232">
+        <control type="image">
+          <posx>8</posx>
+          <posy>0</posy>
+          <width>150</width>
+          <height>180</height>
+          <texture>$INFO[ListItem.Art(poster)]</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+        <control type="label">
+          <posx>8</posx>
+          <posy>184</posy>
+          <width>166</width>
+          <height>42</height>
+          <label>$INFO[ListItem.Title]</label>
+          <font>font12</font>
+          <textcolor>FFB7D77C</textcolor>
+          <align>left</align>
+          <aligny>center</aligny>
+          <textwidth>166</textwidth>
+        </control>
+      </focusedlayout>
+      <content sortby="dateadded" sortorder="descending" limit="8" target="videos">videodb://tvshows/titles/</content>
+      <visible>Library.HasContent(tvshows)</visible>
+    </control>
+
+    <control type="label" id="5">
+      <posx>108</posx>
+      <posy>734</posy>
+      <width>900</width>
+      <height>42</height>
+      <label>ALBUMS</label>
+      <font>font13</font>
+      <textcolor>FFE2E6EB</textcolor>
+      <visible>Library.HasContent(artists)</visible>
+    </control>
+    <control type="list" id="9220">
+      <posx>108</posx>
+      <posy>778</posy>
+      <width>1710</width>
+      <height>236</height>
+      <orientation>horizontal</orientation>
+      <scrolltime>0</scrolltime>
+      <onup condition="Library.HasContent(tvshows)">SetFocus(9210)</onup>
+      <onup condition="!Library.HasContent(tvshows) + Library.HasContent(movies)">SetFocus(9200)</onup>
+      <onup condition="!Library.HasContent(tvshows) + !Library.HasContent(movies)">SetFocus(9000)</onup>
+      <itemlayout width="184" height="232">
+        <control type="image">
+          <posx>8</posx>
+          <posy>0</posy>
+          <width>150</width>
+          <height>180</height>
+          <texture>$INFO[ListItem.Art(thumb)]</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+        <control type="label">
+          <posx>8</posx>
+          <posy>184</posy>
+          <width>166</width>
+          <height>42</height>
+          <label>$INFO[ListItem.Title]</label>
+          <font>font12</font>
+          <textcolor>FFAEB7C1</textcolor>
+          <align>left</align>
+          <aligny>center</aligny>
+          <textwidth>166</textwidth>
+        </control>
+      </itemlayout>
+      <focusedlayout width="184" height="232">
+        <control type="image">
+          <posx>8</posx>
+          <posy>0</posy>
+          <width>150</width>
+          <height>180</height>
+          <texture>$INFO[ListItem.Art(thumb)]</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+        <control type="label">
+          <posx>8</posx>
+          <posy>184</posy>
+          <width>166</width>
+          <height>42</height>
+          <label>$INFO[ListItem.Title]</label>
+          <font>font12</font>
+          <textcolor>FFB7D77C</textcolor>
+          <align>left</align>
+          <aligny>center</aligny>
+          <textwidth>166</textwidth>
+        </control>
+      </focusedlayout>
+      <content sortby="dateadded" sortorder="descending" limit="8" target="music">musicdb://albums/</content>
+      <visible>Library.HasContent(artists)</visible>
+    </control>
+
+    <control type="label" id="6">
+      <posx>200</posx>
+      <posy>450</posy>
+      <width>1500</width>
+      <height>90</height>
+      <label>ADD A VIDEO OR MUSIC SOURCE TO SEE YOUR LIBRARY HERE</label>
+      <font>font13</font>
+      <textcolor>FF8995A3</textcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <visible>!Library.HasContent(movies) + !Library.HasContent(tvshows) + !Library.HasContent(artists)</visible>
+    </control>
+    <control type="button" id="7">
+      <posx>730</posx>
+      <posy>550</posy>
+      <width>460</width>
+      <height>74</height>
+      <label>OPEN FILES</label>
+      <font>font12</font>
+      <textcolor>FFB7D77C</textcolor>
+      <onup>SetFocus(9000)</onup>
+      <onclick>ActivateWindow(Videos,files,return)</onclick>
+      <visible>!Library.HasContent(movies) + !Library.HasContent(tvshows) + !Library.HasContent(artists)</visible>
+    </control>
+    <control type="label" id="8">
+      <posx>108</posx>
+      <posy>1030</posy>
+      <width>1200</width>
+      <height>30</height>
+      <label>$INFO[System.Date]  |  $INFO[System.Time]</label>
+      <font>font12</font>
+      <textcolor>FF687482</textcolor>
+      <aligny>center</aligny>
+    </control>
+  </controls>
+</window>

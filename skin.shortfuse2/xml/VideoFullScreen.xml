@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <controls>
+    <control type="label" id="10">
+      <posx>100</posx>
+      <posy>64</posy>
+      <width>1720</width>
+      <height>64</height>
+      <label>$INFO[Player.Title]</label>
+      <font>font13</font>
+      <textcolor>FFE8EDF2</textcolor>
+      <visible>Player.ShowInfo</visible>
+    </control>
+  </controls>
+</window>

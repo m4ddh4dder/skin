@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">50</defaultcontrol>
+  <backgroundcolor>FF10141B</backgroundcolor>
+  <controls>
+    <control type="label" id="1">
+      <posx>120</posx>
+      <posy>72</posy>
+      <width>1200</width>
+      <height>72</height>
+      <label>SETTINGS</label>
+      <font>font30</font>
+      <textcolor>FFE8EDF2</textcolor>
+      <aligny>center</aligny>
+    </control>
+    <control type="list" id="50">
+      <posx>120</posx>
+      <posy>216</posy>
+      <width>940</width>
+      <height>720</height>
+      <orientation>vertical</orientation>
+      <itemlayout height="82">
+        <control type="label">
+          <posx>12</posx>
+          <posy>0</posy>
+          <width>900</width>
+          <height>82</height>
+          <label>$INFO[ListItem.Label]</label>
+          <font>font20</font>
+          <textcolor>FFBAC4CF</textcolor>
+          <aligny>center</aligny>
+        </control>
+      </itemlayout>
+      <focusedlayout height="82">
+        <control type="label">
+          <posx>12</posx>
+          <posy>0</posy>
+          <width>900</width>
+          <height>82</height>
+          <label>$INFO[ListItem.Label]</label>
+          <font>font20</font>
+          <textcolor>FFB7D77C</textcolor>
+          <aligny>center</aligny>
+        </control>
+      </focusedlayout>
+      <content>
+        <item>
+          <label>Player</label>
+          <onclick>ActivateWindow(PlayerSettings)</onclick>
+        </item>
+        <item>
+          <label>Media</label>
+          <onclick>ActivateWindow(MediaSettings)</onclick>
+        </item>
+        <item>
+          <label>Interface</label>
+          <onclick>ActivateWindow(InterfaceSettings)</onclick>
+        </item>
+        <item>
+          <label>Services</label>
+          <onclick>ActivateWindow(ServiceSettings)</onclick>
+        </item>
+        <item>
+          <label>System</label>
+          <onclick>ActivateWindow(SystemSettings)</onclick>
+        </item>
+        <item>
+          <label>Add-ons</label>
+          <onclick>ActivateWindow(AddonBrowser)</onclick>
+        </item>
+        <item>
+          <label>File manager</label>
+          <onclick>ActivateWindow(FileManager)</onclick>
+        </item>
+      </content>
+    </control>
+    <control type="button" id="2">
+      <posx>1300</posx>
+      <posy>920</posy>
+      <width>260</width>
+      <height>60</height>
+      <label>HOME</label>
+      <font>font12</font>
+      <textcolor>FFB7D77C</textcolor>
+      <onclick>ActivateWindow(Home)</onclick>
+    </control>
+  </controls>
+</window>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="repository.m4ddh4dder.skin" name="Shortfuse2 Add-on Repository" version="1.0.0" provider-name="m4ddh4dder">
+  <requires>
+    <import addon="xbmc.addon" version="12.0.0" />
+  </requires>
+  <extension point="xbmc.addon.repository">
+    <dir>
+      <info>https://m4ddh4dder.github.io/skin/addons.xml.gz</info>
+      <checksum verify="sha256">https://m4ddh4dder.github.io/skin/addons.xml.gz.sha256</checksum>
+      <datadir zip="true">https://m4ddh4dder.github.io/skin</datadir>
+      <hashes>sha256</hashes>
+    </dir>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Install Shortfuse2 from its add-on repository.</summary>
+    <description lang="en_GB">A lightweight Kodi skin repository maintained by m4ddh4dder.</description>
+    <platform>all</platform>
+    <source>https://github.com/m4ddh4dder/skin</source>
+  </extension>
+</addon>

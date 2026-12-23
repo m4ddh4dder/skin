@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">10</defaultcontrol>
+  <backgroundcolor>B010151C</backgroundcolor>
+  <controls>
+    <control type="label" id="1">
+      <posx>120</posx>
+      <posy>700</posy>
+      <width>1680</width>
+      <height>64</height>
+      <label>$INFO[Player.Title]</label>
+      <font>font20</font>
+      <textcolor>FFE8EDF2</textcolor>
+      <align>center</align>
+    </control>
+    <control type="button" id="10">
+      <posx>360</posx>
+      <posy>800</posy>
+      <width>280</width>
+      <height>72</height>
+      <label>PLAY / PAUSE</label>
+      <font>font12</font>
+      <textcolor>FFB7D77C</textcolor>
+      <onclick>PlayerControl(Play)</onclick>
+    </control>
+    <control type="button" id="11">
+      <posx>660</posx>
+      <posy>800</posy>
+      <width>280</width>
+      <height>72</height>
+      <label>PREVIOUS</label>
+      <font>font12</font>
+      <textcolor>FFBAC4CF</textcolor>
+      <onclick>PlayerControl(Previous)</onclick>
+    </control>
+    <control type="button" id="12">
+      <posx>960</posx>
+      <posy>800</posy>
+      <width>280</width>
+      <height>72</height>
+      <label>NEXT</label>
+      <font>font12</font>
+      <textcolor>FFBAC4CF</textcolor>
+      <onclick>PlayerControl(Next)</onclick>
+    </control>
+    <control type="button" id="13">
+      <posx>1260</posx>
+      <posy>800</posy>
+      <width>280</width>
+      <height>72</height>
+      <label>STOP</label>
+      <font>font12</font>
+      <textcolor>FFBAC4CF</textcolor>
+      <onclick>PlayerControl(Stop)</onclick>
+    </control>
+  </controls>
+</window>

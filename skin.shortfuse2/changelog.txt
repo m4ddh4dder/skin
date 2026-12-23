@@ -1,0 +1,8 @@
+Shortfuse2 changelog
+
+0.2.0
+- Redesign home as a horizontal hub menu with compact, library-backed poster shelves.
+- Add poster-focused video and music library details with a shared dark palette.
+
+0.1.0
+- Initial Kodi 21.3-compatible 1080p skin.
