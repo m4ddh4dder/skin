@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="skin.shortfuse2" name="Shortfuse2" version="0.2.0" provider-name="m4ddh4dder">
+  <requires>
+    <import addon="xbmc.gui" version="5.17.0" />
+  </requires>
+  <extension point="xbmc.gui.skin">
+    <res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">A lightweight 1080p Kodi skin.</summary>
+    <description lang="en_GB">Shortfuse2 is an original, text-first skin designed for responsive navigation on low-power Kodi devices.</description>
+    <platform>all</platform>
+    <source>https://github.com/m4ddh4dder/skin</source>
+  </extension>
+</addon>
